@@ -14,7 +14,7 @@ p, ul, li, a, blockquote {
   @apply bg-yellow-500 text-black font-semibold px-6 py-3 rounded-lg shadow-lg transition transform hover:-translate-y-1 hover:shadow-xl hover:bg-yellow-400;
 }
 .section {
-  @apply px-6 py-16 max-w-6xl mx-auto;
+  @apply px-6 py-10 max-w-6xl mx-auto;
 }
 .section-title {
   @apply text-3xl font-bold text-gray-900 mb-6 text-center md:text-left;
