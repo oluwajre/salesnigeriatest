@@ -1,497 +1,174 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <title>MentorNigeria School Consulting Training and Mentorship Program</title>
-        <link href="./styles/output.css" rel="stylesheet">
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-        <link rel="manifest" href="/site.webmanifest">
-    </head>
-    <body class="bg-white text-gray-800" x-data="{
-        showModal: false,
-        formData: {
-            fullName: '',
-            whatsApp: '',
-            email: '',
-            paymentOption: '',
-            address: '',
-        },
-        pricingTitles: {
-            option1: {
-                name: '🔥 Premier Advantage — ₦299,999',
-                price: '₦299,999'
-            },
-            option2: {
-                name: '✅ Standard Access — ₦499,999',
-                price: '₦499,999'
-            },
-        },
-        processingMessage: false,
-        successModal: false,
-        modalTitle: 'Fill the Form Below',
-        closeModal() {
-            this.showModal = false;
-            this.formData =  {
-                fullName: '',
-                whatsApp: '',
-                email: '',
-                paymentOption: '',
-                address: '',
-            };
-        },
-        async handleSubmit() {
-            if (this.formData.whatsApp.length === 11) {
-                const applicantData = {
-                    First_Name: this.formData.fullName,
-                    Last_Name: 'MentorNigeria Test',
-                    whatsapp: this.formData.whatsApp,
-                    phone: 'MentorNigeria Test',
-                    email: this.formData.email,
-                    location: this.formData.address,
-                    hear: this.formData.paymentOption,
-                    Agent_Name: 'TreNova'
-                };
+<html lang="en" x-data="{ showMoreStories: false }">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MentorNigeria – Graduate Sales Accelerator</title>
+  <link href="./styles/output.css" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+<body class="bg-white text-gray-800 font-sans">
 
-                try {
-                    this.processingMessage = 'Processing ... Please wait';
-
-                    const response = await fetch('https://x8ki-letl-twmt.n7.xano.io/api:Y1Oqmtn2/applicant', {
-                        method: 'POST',
-                        body: JSON.stringify(applicantData),
-                        headers: { 'Content-Type': 'application/json' },
-                    });
-
-                    if (!response.ok) {
-                        this.processingMessage = false;
-                        throw new Error(`API request failed with status ${response.status}`);
-                    }
-
-                    // Optional: handle success
-                    this.processingMessage = 'Success';
-                    this.modalTitle = 'Success!!'
-                    this.successModal = true;
-
-                } catch (error) {
-                    this.processingMessage = false;
-                    alert(error.message || 'Error in Submitting, Try Again');
-                }
-            } else {
-                alert('Invalid WhatsApp number');
-            }
-        }
-    }" x-cloak>
-        <div class="max-w-screen-xl mx-auto px-3 py-12">
-            <div class="mb-12 grid grid-cols-1 md:grid-cols-2 gap-y-8">
-                <div class="md:pt-5">
-                    <h1 class="text-3xl md:text-4xl font-bold text-blue-700 mb-4">MentorNigeria School Consulting & Mentorship Mastery Program</h1>
-                    <p class="text-lg md:text-xl text-gray-600 italic mb-3">Your Pathway to Purpose — Equip Yourself to Transform Schools and Shape the Future</p>
-                    <button 
-                        class="text-lg md:text-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-xl shadow cursor-pointer transtion duration-300"
-                        @click="showModal = true"
-                    >
-                        Enrol Now
-                    </button>
-                </div>
-
-                <div class="max-w-[500px] justify-self-center">
-                    <img src="/assets/images/headerimage.webp" class="object-cover image-animation">
-                </div>   
-            </div>
-
-            <div class="bg-gray-100 rounded-xl shadow-md p-6 md:p-10 mb-10">
-                <h1 class="text-3xl font-bold mb-2 text-black">Become a Trusted School Consultant & Growth Mentor</h1>
-                <p class="text-lg md:text-xl text-gray-800">Join expert-led sessions and master the proven strategies, systems, and tools you need to build and scale a thriving school consulting business.</p>
-            </div>
-
-            <div class="bg-gray-100 rounded-xl shadow-md p-6 md:p-10 mb-10 grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                    <h2 class="text-2xl font-semibold mb-4 text-blue-600">💡 What You’ll Gain</h2>
-                    <ul class="space-y-2 text-gray-800 list-none list-inside">
-                    <li>✅ <strong>Consult with Confidence</strong> – Deliver measurable results using proven frameworks.</li>
-                    <li>✅ <strong>Launch or Transform Schools</strong> – Apply practical strategies for school start-up or turnaround.</li>
-                    <li>✅ <strong>Boost Enrolment & Profitability</strong> – Drive growth and financial stability.</li>
-                    <li>✅ <strong>Enhance School Appeal</strong> – Improve branding, design, and learning environments.</li>
-                    <li>✅ <strong>Lead with Impact</strong> – Implement effective leadership and management systems.</li>
-                    <li>✅ <strong>Master School Finance</strong> – Guide schools in budgeting and financial planning.</li>
-                    <li>✅ <strong>Champion Digital Integration</strong> – Drive tech adoption and e-learning innovation.</li>
-                    <li>✅ <strong>Build a Thriving Consulting Business</strong> – Turn your skills into a profitable, sustainable venture.</li>
-                    <li>✅ Ready-Made Toolkits, Real-World Project Mentorship, Prestigious Certificate, and Unlimited Lifetime Access to Materials.</li>
-                    </ul>
-                </div>
-                <div>
-                    <h2 class="text-2xl font-semibold mb-4 text-blue-600">📦 Program Package Includes</h2>
-                    <ul class="space-y-2 text-gray-800 list-disc list-inside">
-                    <li>8 Core Training Modules</li>
-                    <li>Live & Virtual Mentorship Sessions</li>
-                    <li>Ongoing Professional Development Support</li>
-                    <li>Quick-Start Blueprint for Earning Immediately</li>
-                    <li>Access to Alumni Network & Job Opportunities</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-8 mb-12">
-                <div class="bg-gray-100 rounded-xl shadow-md p-6">
-                    <h3 class="text-2xl font-semibold mb-2 text-blue-600">💼 Who Should Enrol?</h3>
-                    <p class="mb-2">Join an elite circle of leaders, innovators, and changemakers redefining education enterprise. If you’re ready to drive lasting impact and seize extraordinary opportunities — you belong here.</p>
-                    <p>Here’s who we’re reserving a seat for:</p>
-                    <ul class="mt-4 space-y-2 text-gray-800 list-disc list-inside">
-                        <li><span class="font-semibold">Trailblazing School Owners & Senior Administrators</span> ready to scale influence, impact, and income.</li>
-                        <li><span class="font-semibold">Ambitious Edupreneurs</span> seeking fresh, high-value revenue streams in the booming education market.</li>
-                        <li><span class="font-semibold">Forward-Thinking Business Consultants</span> expanding into one of the most lucrative and purpose-driven sectors.</li>
-                        <li><span class="font-semibold">Government & NGO Education Leaders</span> determined to create lasting change through innovative solutions.</li>
-                        <li><span class="font-semibold">Accomplished Retirees & Senior Professionals</span> choosing a second act filled with purpose, prestige, and measurable impact.</li>
-                    </ul>
-                    <p class="mt-2">This isn’t just training — it’s your entry into an elite circle of changemakers transforming education enterprise across Nigeria.</p>
-                </div>
-                <div class="bg-gray-100 rounded-xl shadow-md p-6">
-                    <h3 class="text-2xl font-semibold text-blue-600 mb-2">🔥 Why MentorNigeria?</h3>
-                    <p>Step into a program built for results, not theory — created by the very experts shaping school growth across Africa.</p>
-                    <ul class="mt-4 space-y-2 text-gray-800 list-disc list-inside">
-                        <li><span class="font-semibold">Proven Expertise</span> — Designed and led by top school growth consultants with measurable success stories.</li>
-                        <li><span class="font-semibold">Powerful Alumni Network</span> — Graduates currently transforming over 350 schools.</li>
-                        <li><span class="font-semibold">Dynamic Learning Experience</span> — Live coaching, hands-on practicum, and self-paced modules for maximum flexibility.</li>
-                        <li><span class="font-semibold">Nigeria-Focused Excellence</span> — A results-driven curriculum tailored to the unique needs of Nigeria.</li>
-                        <li><span class="font-semibold">Resource Advantage</span> — Ongoing access to MentorNigeria Academy’s exclusive tools and materials.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="bg-gray-100 rounded-xl shadow-md">
-                <div class="pt-3.5 text-center">
-                    <h2 class="text-2xl font-bold text-blue-600">💳 Choose Your Exclusive Access</h2>
-                </div>
-                <div class="p-6 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div>
-                        <h2 class="text-xl font-semibold text-blue-600" x-text="pricingTitles.option1.name"></h2>
-                        <p class="font-semibold text-red-600">(Save ₦200,000 — Closes 31st October 2025)</p>
-                        <p class="font-semibold my-2">Your Fast-Track to Impact</p>
-                        <ul class="space-y-2 list-none list-inside text-gray-800">
-                            <li class="font-semibold">💰 Lowest rate you’ll ever get</li>
-                            <li>🚀 <span class="font-semibold">Immediate access</span> to proven growth strategies</li>
-                            <li>🌐 <span class="font-semibold">Priority spot</span> in our elite learning community</li>
-                            <li>🏆 Designed for <span class="font-semibold">visionaries who act before the crowd</span></li>
-                        </ul>
-                        <p 
-                            class="mt-4 text-blue-700 hover:text-purple-800 hover:underline cursor-pointer transition duration-200"
-                            @click="showModal = true"
-                        >
-                            <strong>Act Now</strong> — once the deadline passes, this rate is gone forever.
-                        </p>
-                    </div>
-
-                    <div>
-                        <h2 class="text-xl font-semibold text-blue-600" x-text="pricingTitles.option2.name"></h2>
-                        <p class="font-semibold text-red-600">(From 1st November 2025)</p>
-                        <p class="font-semibold my-2">The Flexible Option</p>
-                        <ul class="space-y-2 list-disc list-inside text-gray-800">
-                            <li>Standard program rate</li>
-                            <li>Access begins after registration</li>
-                            <li>Great for those who prefer flexibility over urgency</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="px-2 md:px-4 mt-7 mb-10 pb-7">
-                    <h2 class="text-xl font-bold text-blue-600">📌 Why Leaders Choose Premier Advantage</h2>
-                    <div class="w-full overflow-x-auto mt-4">
-                        <table class="w-full min-w-[370px] table-fixed border-collapse text-gray-800 border border-gray-200 text-left">
-                            <thead class="align-bottom">
-                                <tr>
-                                    <th class="px-2 py-1.5 border border-b-gray-400 border-gray-200">Feature</th>
-                                    <th class="px-2 py-1.5 border border-b-gray-400 border-gray-200">Premier Advantage</th>
-                                    <th class="px-2 py-1.5 border border-b-gray-400 border-gray-200">Standard Access</th>
-                                </tr>
-                            </thead>
-                            <tbody class="align-top">
-                                <tr>
-                                    <td class="font-semibold p-2 border border-gray-200">Savings</td>
-                                    <td class="p-2 border border-gray-200">💰 Save ₦200,000</td>
-                                    <td class="p-2 border border-gray-200">❌ No savings</td>
-                                </tr>
-                                <tr>
-                                    <td class="font-semibold p-2 border border-gray-200">Start Date</td>
-                                    <td class="p-2 border border-gray-200">Immediate</td>
-                                    <td class="p-2 border border-gray-200">After registration</td>
-                                </tr>
-                                <tr>
-                                    <td class="font-semibold p-2 border border-gray-200">Community Status</td>
-                                    <td class="p-2 border border-gray-200">Priority seat</td>
-                                    <td class="p-2 border border-gray-200">Standard placement</td>
-                                </tr>
-                                <tr>
-                                    <td class="font-semibold p-2 border border-gray-200">Access to Strategies</td>
-                                    <td class="p-2 border border-gray-200">Day one</td>
-                                    <td class="p-2 border border-gray-200">Program start date</td>
-                                </tr>
-                                <tr>
-                                    <td class="font-semibold p-2 border border-gray-200">Value Perception</td>
-                                    <td class="p-2 border border-gray-200">🚀 Highest value</td>
-                                    <td class="p-2 border border-gray-200">Good value</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                
-                </div>
-            </div>
-
-            <div class="bg-gray-100 rounded-xl shadow-md py-6 md:p-10 mb-10" x-data="{showCurriculumn: false}">
-                <div 
-                    x-show="showCurriculumn"
-                    class="mb-6.5 px-6"
-                    x-cloak 
-                    x-transition
-                >
-                    <h1 class="text-2xl font-bold text-black mb-4 text-center">📘 Curriculum Overview</h1>
-
-                    <div class="mb-3.5">
-                        <p class="font-semibold">Your Roadmap to Becoming a High-Impact School Growth Consultant</p>
-                        <p>Our expert-designed curriculum equips you with <strong>practical skills, proven strategies, and business insights</strong> to transform schools, grow their impact, and build your own profitable consulting practice.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div>
-                            <h2 class="text-lg font-semibold text-blue-600">MODULE 1 – Introduction to School Growth Consulting & Education Industry Mastery</h2>
-                            <p>🎯 Develop an in-depth understanding of the private education sector and step confidently into professional school consulting, equipped with tested tools, powerful strategies, and insider expertise to create measurable, transformative change for schools.</p>
-                        </div>
-                        <div>
-                            <h2 class="text-lg font-semibold text-blue-600">MODULE 2 – Launching or Reviving Schools</h2>
-                            <p>🚀 Learn the tested methods to start successful schools from scratch or turn around struggling institutions.</p>
-                        </div>
-                        <div>
-                            <h2 class="text-lg font-semibold text-blue-600">MODULE 3 – School Makeover & Ambience Transformation</h2>
-                            <p>🎨 Master the art of redesigning school spaces for improved appeal, branding, and learning experience.</p>
-                        </div>
-                        <div>
-                            <h2 class="text-lg font-semibold text-blue-600">MODULE 4 – Enrolment, Revenue & Profit Growth</h2>
-                            <p>📈 Apply strategic marketing and operational improvements to boost admissions, increase income, and ensure profitability.</p>
-                        </div>
-                        <div>
-                            <h2 class="text-lg font-semibold text-blue-600">MODULE 5 – School Management & Leadership Excellence</h2>
-                            <p>🛠 Build systems and leadership approaches that ensure smooth operations and motivated teams.</p>
-                        </div>
-                        <div>
-                            <h2 class="text-lg font-semibold text-blue-600">MODULE 6 – Financial Mastery for School Owners</h2>
-                            <p>💰 Guide school leaders in budgeting, planning, and resource optimisation for long-term financial health.</p>
-                        </div>
-                        <div>
-                            <h2 class="text-lg font-semibold text-blue-600">MODULE 7 – Digital Transformation & E-Learning Innovation</h2>
-                            <p>💻 Help schools integrate technology and develop sustainable e-learning solutions.</p>
-                        </div>
-                        <div>
-                            <h2 class="text-lg font-semibold text-blue-600">MODULE 8 – Building Your Consulting Practice + Capstone Project</h2>
-                            <p>🏆 Launch your consulting business with confidence and complete a real-world project that showcases your expertise.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <p 
-                    class="text-center text-blue-700 hover:text-purple-800 font-bold px-2 md:px-6 underline cursor-pointer transition duration-200"
-                    @click="showCurriculumn = !showCurriculumn"
-                    x-text="showCurriculumn ? 'Click Here to Hide Curriculum Overview' : 'Click Here to View Curriculum Overview'"
-                >     
-                </p>
-            </div>
-
-            <div class="text-center mb-12">
-                <h2 class="text-2xl font-bold text-blue-700 mb-2">Ready to Start?</h2>
-                <div class="flex flex-wrap justify-center gap-4">
-                    <button 
-                        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-xl shadow cursor-pointer transtion duration-300"
-                        @click="showModal = true"
-                    >
-                        Enrol Now
-                    </button>
-                    <a 
-                        href="/assets/downloads/MentorNigeria School Consulting Training and Mentorship Brochure.pdf"
-                        download 
-                        class="border border-blue-700 text-blue-700 hover:bg-blue-700 hover:text-white hover:shadow font-semibold py-2 px-6 rounded-xl transtion duration-300"
-                    >
-                        Download Brochure
-                    </a>
-                    <a 
-                        href="https://api.whatsapp.com/send?phone=2347044086794&text&type=phone_number&app_absent=0" 
-                        target="_blank" 
-                        class="border border-blue-700 text-blue-700 hover:bg-blue-700 hover:text-white hover:shadow font-semibold py-2 px-6 rounded-xl transtion duration-300"
-                    >
-                        Book a Free Chat
-                    </a>
-                </div>
-            </div>
-
-            <div class="bg-gray-100 rounded-xl p-6 mb-12">
-                <h3 class="text-xl font-semibold text-blue-600 mb-3">🏫 Training Venue:</h3>
-                <ul class="text-gray-800 list-none list-inside mb-4">
-                    <li>Attend live at:</li>
-                    <li><strong>TreNova Training Centre</strong> </li>
-                    <li>7B Ogunsiji Close, Off Ogunmodede Street, Behind GTBank, Allen, Ikeja, Lagos</li>
-                </ul>
-                <p><strong>— OR Join Virtually from Anywhere.</strong></p>
-            </div>
-
-            <div class="bg-gray-100 rounded-xl p-6 mb-12">
-                <h3 class="text-xl font-semibold text-blue-600 mb-4">💬 What Others Are Saying</h3>
-                <ul class="space-y-4 mb-4 text-gray-800 list-none list-inside">
-                    <li>
-                        <p class="italic">💎 “Great, creative mind blowing and really a great program. The program has given us insight into areas that we have not taken cognizance off before now.”</p>
-                        <p class="text-blue-600 font-semibold">Olayemi Abosede Oluwatosin, Proprietress, Yemi Int’l School.</p>
-                    </li>
-                    <li>
-                        <p class="italic">💎 “It is an interesting programme, the training and the learning support system are fascinating and money spinning” </p>
-                        <p class="text-blue-600 font-semibold">Ogunsina, Durable Schools, Ijegun, Ikotun – Lagos.</p>
-                    </li>
-                    <li>
-                        <p class="italic">💎 “In fact, the training was wonderfull! How I wish I had known you people earlier."</p>
-                        <p class="text-blue-600 font-semibold">Bolanle Ogunnusi, Micmary School, Ketu, Lagos.</p>
-                    </li>
-                </ul>
-                <a href="https://t.me/trenovagrouptestimonials" target="_blank" class="text-blue-700 hover:text-purple-800 font-bold underline transition duration-200">Still not satisfied? Click here to see more!</a>  
-            </div>
-
-            <div class="text-center text-gray-600">
-                <h4 class="text-lg font-semibold text-blue-600 mb-2">📍 Need Help Deciding?</h4>
-                <div class="flex flex-col space-y-1.5 mb-2">
-
-                    <a href="tel:07044086794" class="hover:font-semibold hover:text-purple-700 transition duration-200"><span class="font-semibold">📞 Corporate:</span> +234-704-408-6794</a>
-                    <a href="tel:07030148694" class="hover:font-semibold hover:text-purple-700 transition duration-200"><span class="font-semibold">📞 Brenda:</span> +234-703-014-8694</a>
-                    <a href="tel:07019298464" class="hover:font-semibold hover:text-purple-700 transition duration-200"><span class="font-semibold">📞 Abiola:</span> +234-701-929-8464</a>
-                </div>
-                
-                <a href="mailto:info@learnnova.ng" class="hover:font-semibold hover:text-purple-700 transition duration-200">📧 info@learnnova.ng</a>
-                <p class="mt-4 font-bold text-blue-700">Get Mentored. Build a Career. Multiply Your Impact.</p>
-            </div>
-        </div>
-
-        <!-- Modal Container  -->
-        <div 
-            x-show="showModal"
-            class="fixed bg-black/50 h-screen w-screen z-40 left-0 top-0 flex justify-center items-start font-roboto"
-            x-cloak
+  <!-- HERO -->
+  <header class="bg-gradient-to-r from-yellow-100 via-white to-yellow-50 pt-20 pb-10 px-6 shadow-sm">
+    <div class="mb-12 grid grid-cols-1 md:grid-cols-2 gap-y-8 text-left">
+        <div class="md:pt-5">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">👍🏽 MentorNigeria Academy’s Graduate Sales Accelerator Program</h1>
+            <p class="text-lg md:text-xl italic mb-4 text-gray-800">🚀 Your Fast Track to Sales Skills, Jobs & Income</p>
+            <!-- <p class="text-lg md:text-xl text-gray-600 italic mb-3">Your Pathway to Purpose — Equip Yourself to Transform Schools and Shape the Future</p> -->
+                <!-- <a href="#enrol" class="btn-gold inline-block">Enrol Now</a> -->
+            <button 
+                class="text-lg md:text-xl btn-gold font-semibold py-2 px-6 rounded-xl shadow cursor-pointer"
+                @click="showModal = true"
             >
-            <div 
-                @click.away="closeModal"
-                x-transition:enter="transition ease-out duration-300"
-                x-transition:enter-start="opacity-0 -translate-y-10"
-                x-transition:enter-end="opacity-100 translate-y-0"
-                x-transition:leave="transition ease-in duration-200"
-                x-transition:leave-start="opacity-100 translate-y-0"
-                x-transition:leave-end="opacity-0 -translate-y-10"
-                class="w-full max-w-[700px] bg-white mx-1 mt-5.5 py-4 border border-blue-800"
-                x-cloak
-                >
-                <h1 class="px-4 mb-2 pb-7 text-blue-700 text-2xl font-medium border-b border-blue-600/50" x-text="modalTitle"></h1>
-                <template x-if="!successModal">
-                    <form @submit.prevent = "handleSubmit()">
-                        <div class="px-4 pb-2 w-full grid grid-cols-1 sm:grid-cols-2 justify-between gap-4 border-b border-blue-600/50">
-                            <div>
-                                <label for="fullName" class="text-blue-900 text-sm">Full Name:</label>
-                                <input
-                                    x-model="formData.fullName"
-                                    type="text"
-                                    placeholder="Full Name"
-                                    name="fullName"
-                                    id="fullName"
-                                    required
-                                    class="w-full border border-gray-700 focus:border-blue-600 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
-                                >
-                            </div>
-                            <div>
-                                <label for="whatsApp" class="text-blue-900 text-sm">Whatsapp Number:</label>
-                                <input
-                                    x-model="formData.whatsApp"
-                                    type="tel"
-                                    placeholder="Whatsapp Number"
-                                    name="whatsApp"
-                                    id="whatsApp"
-                                    required
-                                    class="w-full border border-gray-700 focus:border-blue-600 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
-                                >
-                            </div>
-                            <div>
-                                <label for="email" class="text-blue-900 text-sm">Email Address:</label>
-                                <input
-                                    x-model="formData.email"
-                                    type="email"
-                                    placeholder="Email Address"
-                                    name="email"
-                                    id="email"
-                                    required
-                                    autocomplete="email"
-                                    class="w-full border border-gray-700 focus:border-blue-600 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
-                                >
-                            </div>
-                            <div>
-                                <label for="paymentOption" class="text-blue-900 text-sm">Preffered Payment Option:</label>
-                                <select x-model="formData.paymentOption" name="paymentOption" id="paymentOption" class="w-full border border-gray-700 focus:border-blue-600 text-[14.5px] outline-none px-1.5 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold" required>
-                                    <option value="" disabled>Select Payment Option</option>
-                                    <option value="pricingTitles.option1.price" x-text="pricingTitles.option1.name"></option>
-                                    <option value="pricingTitles.option2.price" x-text="pricingTitles.option2.name"></option>
-                                </select>
-                            </div>
-                            <div class="col-start-1 col-span-full">
-                                <label for="address" class="text-blue-900 text-sm">Address:</label>
-                                <input
-                                    x-model="formData.address"
-                                    type="text"
-                                    placeholder="Address"
-                                    name="address"
-                                    id="address"
-                                    required
-                                    autocomplete="address-level1"
-                                    class="w-full border border-gray-700 focus:border-blue-600 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
-                                >
-                            </div>
-                            <template x-if="processingMessage">
-                                <div class="col-start-1 col-span-full">
-                                    <p><span class="font-semibold text-blue-600">Status Message:</span> <span x-text="processingMessage"></span></p>
-                                </div>
-                            </template>
-                        </div>
-                    
-                        <div class="w-full mt-4 px-4 flex gap-2 justify-end items-center">
-                            <button 
-                                type="button" 
-                                class="uppercase font-medium text-[11px] text-white bg-red-500 hover:brightness-95 px-7 py-3 rounded-xs cursor-pointer transition duration-300 ease-in-out" 
-                                @click="closeModal"
-                            >
-                                Cancel
-                            </button>
-                            <button type="submit" class="uppercase font-medium text-[11px] text-white bg-blue-600 hover:brightness-95 px-7 py-3 rounded-xs cursor-pointer transition duration-300 ease-in-out">Submit</button>
-                        </div>
-                    </form>
-                </template>
-
-                <template x-if="successModal">
-                    <div class="px-4 pb-2 w-full" x-data="{
-                        accountInfo: `Account Number: 1015524196\nBank Name: Zenith Bank\nAccount Name: Trenova Ltd`,
-                        copyToClipboard() {
-                            navigator.clipboard.writeText(this.accountInfo)
-                                .then(() => alert('Account information copied to clipboard!'))
-                                .catch(() => alert('Failed to copy'));
-                        }
-                    }">
-                        <h2 class="text-xl font-semibold mb-4 text-blue-600">✅ Congratulations <span x-text="formData.fullName"></span></h2>
-                        <p class="text-gray-800 mb-3">You have successfully enrolled for the School Consulting Training & Mentorship Training Program. Based on the <strong>Payment Option</strong> you picked, you would be required to pay the sum of <span class="text-blue-600 font-bold" x-text="formData.paymentOption">dash</span> to the account details below</p>
-                        <ul class="space-y-3 list-none list-inside mb-4 uppercase">
-                            <li>Account Name: <strong>Trenova Ltd</strong></li>
-                            <li>Account Number: <strong>1015524196</strong></li>
-                            <li>Bank Name: <strong>Zenith Bank</strong></li>
-                        </ul>
-                        <a href="#" @click.prevent="copyToClipboard"
-                            class="text-blue-700 hover:text-purple-800 font-bold underline transition duration-200">
-                            Click to Copy Account Information to Clipboard
-                        </a>
-                        <p class="mt-4 text-red-600">Note: After Payment, make sure you send your <span class="underline font-semibold">receipt</span> with your <span class="underline font-semibold">full name</span> and <span class="underline font-semibold">payment option</span> to this number <span class="text-green-600 font-semibold">07044086794 on whatsapp</span>.</p>
-                    </div>
-                </template>
-                
-            </div>
+                Enrol Now
+            </button>
         </div>
-    
-    </body>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+        <div class="max-w-[500px] justify-self-center">
+            <img src="/assets/images/headerimage.webp" class="object-cover image-animation">
+        </div>   
+    </div>
+
+    <div class="mt-8 mb-10 text-gray-800 max-w-6xl px-1 sm:px-6 mx-auto">
+        <h1 class="text-3xl font-bold mb-2 text-gray-900">Become a Skilled Sales & Telesales Professional</h1>
+        <p class="text-lg md:text-xl">Master the knowledge, techniques, and confidence to land high-paying roles or build a thriving business in sales.</p>
+        <p class="mt-4 text-lg md:text-xl">This is not just another course—it’s a <strong>hands-on hybrid program</strong> that combines mentorship, live simulations, and real-world projects, designed to launch graduates into <strong>profitable, in-demand sales careers</strong>.</p>
+    </div>
+
+    <div class="mb-10 text-gray-800 max-w-6xl px-1 sm:px-6 mx-auto">
+        <h1 class="text-2xl font-bold mb-2 text-gray-900">📌 Kickstart Your Sales Career. Secure Your Future.</h1>
+        <p class="text-lg md:text-xl mb-3"><strong>In just 7–8 weeks,</strong> you’ll transform into a <strong>confident, job-ready sales professional</strong> with the skills, network, and credibility to start earning—fast.</p>
+        <button 
+            class="btn-gold font-semibold py-2 px-6 rounded-xl shadow cursor-pointer"
+            @click="showModal = true"
+        >
+            ENROL NOW – Limited Seats Available
+        </button>
+    </div>
+  </header>
+
+  <!-- WHY THIS PROGRAM -->
+  <section class="section">
+    <h2 class="section-title">Why This Program?</h2>
+    <p class="text-lg mb-4 font-semibold">The Fastest Route from Graduate to High-Earning Sales Professional</p>
+    <p>In today’s tough Nigerian job market, sales skills aren’t optional—they’re your quickest gateway to a <strong>high-paying job or thriving business.</strong></p>
+    <ul class="grid gap-3 md:grid-cols-2 mt-6 font-semibold">
+      <li class="p-4 bg-yellow-50 rounded-lg">🚀 Land their first job faster</li>
+      <li class="p-4 bg-yellow-50 rounded-lg">🎯 Stand out in interviews</li>
+      <li class="p-4 bg-yellow-50 rounded-lg">💼 Excel in sales, business development, or customer-facing roles</li>
+      <li class="p-4 bg-yellow-50 rounded-lg">🛠 Sell anything — <span class="font-normal">products, services, or even themselves</span></li>
+    </ul>
+    <p class="mt-6 font-semibold">💡 Market-Ready Advantage:</p>
+    <p>Get practical strategies tailored for telecom, fintech, FMCG, real estate, healthcare, agribusiness, financial services, software, education, hospitality, tourism, and more.</p>
+    <div class="mt-6">
+      <a href="#reserve" class="btn-gold">Reserve My Slot Now</a>
+    </div>
+  </section>
+
+  <!-- WHAT YOU’LL GAIN -->
+  <section class="section bg-gray-50 rounded-lg">
+    <h2 class="section-title">What You’ll Gain</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>Practical Sales Skills</strong> – Apply proven techniques from day one</div>
+      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>Industry-Ready Confidence</strong> – Roleplays, simulations & live projects</div>
+      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>Professional Certification</strong> – Stand out to recruiters & employers</div>
+      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>2-Month Mentorship</strong> – Ongoing support even after graduation</div>
+      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>Career Pathways</strong> – Job placement + entrepreneurship guidance</div>
+      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>Exclusive Jobs</strong> – Roles for top-performing graduates</div>
+    </div>
+  </section>
+
+  <!-- PROGRAM HIGHLIGHTS -->
+  <section class="section">
+    <h2 class="section-title">Program Highlights</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div>📅 <strong>Duration:</strong> 6 days intensive + 45-day <strong>Earn-While-You-Learn Practicum </strong> + continued learning roadmap</div>
+      <div>🖥 <strong>Format:</strong> Hybrid — live training, online self-paced modules, and group projects</div>
+      <div>📍 <strong>Location:</strong> Online OR Lagos Training Centre</div>
+      <div>💰 <strong>Tuition:</strong> ₦99,999 <strong>(Early Bird)</strong> | ₦129,999 <strong>(Standard)</strong></div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section class="section bg-gray-50 rounded-lg">
+    <h2 class="section-title">Curriculum Snapshot</h2>
+    <ol class="list-decimal list-inside space-y-2 text-lg">
+      <li>The Nigerian Sales Landscape & Success Mindset</li>
+      <li>Prospecting & Lead Generation (Offline & Online)</li>
+      <li>Persuasive Communication & Storytelling</li>
+      <li>Sales Process Mastery & Negotiation Tactics</li>
+      <li>Telesales, WhatsApp & Social Media Selling</li>
+      <li>Closing Deals & Customer Retention</li>
+      <li>Career Opportunities & Starting a Sales Agency</li>
+    </ol>
+    <p class="mt-4 text-gray-700"><strong>💡 Bonus:</strong> CV Optimization • Guest Speakers • Live Sales Simulations</p>
+  </section>
+
+  <!-- WHO SHOULD ENROLL -->
+  <section class="section">
+    <h2 class="section-title">Who Should Enroll?</h2>
+    <div class="grid gap-3 md:grid-cols-2">
+      <div class="p-4 bg-yellow-50 rounded-lg">🎓 Fresh graduates</div>
+      <div class="p-4 bg-yellow-50 rounded-lg">🧞‍♂️ NYSC members</div>
+      <div class="p-4 bg-yellow-50 rounded-lg">💡 Young entrepreneurs</div>
+      <div class="p-4 bg-yellow-50 rounded-lg">🔄 Job seekers looking to pivot into sales</div>
+    </div>
+  </section>
+
+  <!-- SUCCESS STORIES -->
+  <section class="section bg-gray-50 rounded-lg">
+    <h2 class="section-title">Success Stories</h2>
+    <blockquote class="italic border-l-4 border-yellow-500 pl-4 mb-4">“After completing MentorNigeria’s sales training, I landed a telecom sales role paying double my last job.” – <strong>Chidi A., Port Harcourt, Nigeria</strong></blockquote>
+    <blockquote class="italic border-l-4 border-yellow-500 pl-4 mb-4">“The telesales scripts and roleplays helped me close deals remotely. I launched my own sales agency within 6 months!” – <strong>Amaka O., Abuja, Nigeria</strong></blockquote>
+    <blockquote class="italic border-l-4 border-yellow-500 pl-4 mb-4">“t is a quality assurance and marketing eye opener.” – <strong>Mr. Somorin Mathew, Lagos, Nigeria</strong></blockquote>
+
+    <template x-if="showMoreStories">
+      <blockquote class="italic border-l-4 border-yellow-500 pl-4 mb-4">“It is a quality assurance and marketing eye opener.” – Mr. Somorin Mathew, Lagos</blockquote>
+    </template>
+
+    <button @click="showMoreStories = !showMoreStories" class="btn-gold mt-4">
+      <span x-show="!showMoreStories">Click Here to See More Stories</span>
+      <span x-show="showMoreStories">Show Less</span>
+    </button>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section class="section">
+    <h2 class="section-title">Why Choose MentorNigeria?</h2>
+    <ul class="space-y-2">
+      <li>⭐ Proven Track Record of Results</li>
+      <li>⭐ Industry-Expert Trainers</li>
+      <li>⭐ Lifetime Access to Learning Materials</li>
+      <li>⭐ Mentorship That Delivers Results</li>
+      <li>⭐ Dynamic Learning Experience – Blending live coaching, real-world practicum, and flexible self-paced modules</li>
+    </ul>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section bg-yellow-50 rounded-lg">
+    <h2 class="text-2xl font-bold mb-5">📅 Next Cohort Starts NOW!</h2>
+    <p class="mt-4"><strong>📍 Venue:</strong><br>TreNova Training Centre, 7B Ogunsiji Close, Ikeja, Lagos.<br><strong>Or Join Virtually from Anywhere in Nigeria.</strong></p>
+    <a href="#apply" class="btn-gold mt-6 inline-block text-lg">I’m Ready to Join – Apply Now</a>
+    <div class="mt-6 text-gray-800">
+      📞 Corporate: 0704 408 6794 | Abiola: 0701 929 8464 | Brenda: 0703 014 8694
+    </div>
+  </section>
+
+  <!-- STICKY FOOTER CTA (MOBILE) -->
+  <footer class="fixed bottom-0 left-0 w-full bg-yellow-500 text-black p-4 md:hidden shadow-lg">
+    <div class="text-center">
+      <p class="font-bold">📅 Next Cohort Starts NOW</p>
+      <p class="text-sm mt-1">TreNova Training Centre, Ikeja, Lagos<br>Or join virtually</p>
+      <a href="#apply" class="mt-3 bg-black text-yellow-500 px-6 py-3 font-bold rounded-lg inline-block">I’m Ready to Join – Apply Now</a>
+      <p class="mt-2 text-sm">📞 0704 408 6794 | 0701 929 8464 | 0703 014 8694</p>
+    </div>
+  </footer>
+
+</body>
+
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </html>
