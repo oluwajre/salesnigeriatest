@@ -5,8 +5,9 @@
     --font-poppins: "Poppins", sans-serif;
 }
 
-p, ul, a {
+p, ul, li, a, blockquote {
     font-family: var(--font-poppins);
+    font-size: 18px;
 }
 
 .btn-gold {

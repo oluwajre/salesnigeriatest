@@ -10,7 +10,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
 </head>
-<body class="bg-white text-gray-800 font-sans">
+<body class="bg-white text-gray-800">
 
   <!-- HERO -->
   <header class="bg-gradient-to-r from-yellow-100 via-white to-yellow-50 pt-20 pb-10 px-6 shadow-sm">
@@ -21,10 +21,10 @@
             <!-- <p class="text-lg md:text-xl text-gray-600 italic mb-3">Your Pathway to Purpose — Equip Yourself to Transform Schools and Shape the Future</p> -->
                 <!-- <a href="#enrol" class="btn-gold inline-block">Enrol Now</a> -->
             <button 
-                class="text-lg md:text-xl btn-gold font-semibold py-2 px-6 rounded-xl shadow cursor-pointer"
+                class="text-lg md:text-xl btn-gold py-2 px-6 rounded-xl shadow cursor-pointer"
                 @click="showModal = true"
             >
-                Enrol Now
+                <span class="font-bold">Enrol Now</span>
             </button>
         </div>
 
@@ -43,10 +43,10 @@
         <h1 class="text-2xl font-bold mb-2 text-gray-900">📌 Kickstart Your Sales Career. Secure Your Future.</h1>
         <p class="text-lg md:text-xl mb-3"><strong>In just 7–8 weeks,</strong> you’ll transform into a <strong>confident, job-ready sales professional</strong> with the skills, network, and credibility to start earning—fast.</p>
         <button 
-            class="btn-gold font-semibold py-2 px-6 rounded-xl shadow cursor-pointer"
+            class="btn-gold py-2 px-6 rounded-xl shadow cursor-pointer"
             @click="showModal = true"
         >
-            ENROL NOW – Limited Seats Available
+            <span class="font-bold">ENROL NOW – Limited Seats Available</span>
         </button>
     </div>
   </header>
@@ -55,8 +55,9 @@
   <section class="section">
     <h2 class="section-title">Why This Program?</h2>
     <p class="text-lg mb-4 font-semibold">The Fastest Route from Graduate to High-Earning Sales Professional</p>
-    <p>In today’s tough Nigerian job market, sales skills aren’t optional—they’re your quickest gateway to a <strong>high-paying job or thriving business.</strong></p>
-    <ul class="grid gap-3 md:grid-cols-2 mt-6 font-semibold">
+    <p class="mb-4">In today’s tough Nigerian job market, sales skills aren’t optional—they’re your quickest gateway to a <strong>high-paying job or thriving business.</strong></p>
+    <p>This program is perfect for graduates who want to:</p>
+    <ul class="grid gap-3 md:grid-cols-2 mt-3 font-semibold">
       <li class="p-4 bg-yellow-50 rounded-lg">🚀 Land their first job faster</li>
       <li class="p-4 bg-yellow-50 rounded-lg">🎯 Stand out in interviews</li>
       <li class="p-4 bg-yellow-50 rounded-lg">💼 Excel in sales, business development, or customer-facing roles</li>
@@ -65,7 +66,12 @@
     <p class="mt-6 font-semibold">💡 Market-Ready Advantage:</p>
     <p>Get practical strategies tailored for telecom, fintech, FMCG, real estate, healthcare, agribusiness, financial services, software, education, hospitality, tourism, and more.</p>
     <div class="mt-6">
-      <a href="#reserve" class="btn-gold">Reserve My Slot Now</a>
+        <button 
+            class="text-lg btn-gold cursor-pointer"
+            @click="showModal = true"
+        >
+            <span class="font-bold">Enrol Now</span>
+        </button>
     </div>
   </section>
 
@@ -73,12 +79,12 @@
   <section class="section bg-gray-50 rounded-lg">
     <h2 class="section-title">What You’ll Gain</h2>
     <div class="grid gap-4 md:grid-cols-2">
-      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>Practical Sales Skills</strong> – Apply proven techniques from day one</div>
-      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>Industry-Ready Confidence</strong> – Roleplays, simulations & live projects</div>
-      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>Professional Certification</strong> – Stand out to recruiters & employers</div>
-      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>2-Month Mentorship</strong> – Ongoing support even after graduation</div>
-      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>Career Pathways</strong> – Job placement + entrepreneurship guidance</div>
-      <div class="p-4 bg-white rounded-lg shadow-sm">✅ <strong>Exclusive Jobs</strong> – Roles for top-performing graduates</div>
+      <div class="p-4 bg-white rounded-lg shadow-sm"><p>✅ <strong>Practical Sales Skills</strong> – Apply proven techniques from day one</p></div>
+      <div class="p-4 bg-white rounded-lg shadow-sm"><p>✅ <strong>Industry-Ready Confidence</strong> – Roleplays, simulations & live projects</p></div>
+      <div class="p-4 bg-white rounded-lg shadow-sm"><p>✅ <strong>Professional Certification</strong> – Stand out to recruiters & employers</p></div>
+      <div class="p-4 bg-white rounded-lg shadow-sm"><p>✅ <strong>2-Month Mentorship</strong> – Ongoing support even after graduation</p></div>
+      <div class="p-4 bg-white rounded-lg shadow-sm"><p>✅ <strong>Career Pathways</strong> – Job placement + entrepreneurship guidance</p></div>
+      <div class="p-4 bg-white rounded-lg shadow-sm"><p>✅ <strong>Exclusive Jobs</strong> – Roles for top-performing graduates</p></div>
     </div>
   </section>
 
@@ -86,10 +92,10 @@
   <section class="section">
     <h2 class="section-title">Program Highlights</h2>
     <div class="grid gap-4 md:grid-cols-2">
-      <div>📅 <strong>Duration:</strong> 6 days intensive + 45-day <strong>Earn-While-You-Learn Practicum </strong> + continued learning roadmap</div>
-      <div>🖥 <strong>Format:</strong> Hybrid — live training, online self-paced modules, and group projects</div>
-      <div>📍 <strong>Location:</strong> Online OR Lagos Training Centre</div>
-      <div>💰 <strong>Tuition:</strong> ₦99,999 <strong>(Early Bird)</strong> | ₦129,999 <strong>(Standard)</strong></div>
+      <div><p>📅 <strong>Duration:</strong> 6 days intensive + 45-day <strong>Earn-While-You-Learn Practicum </strong> + continued learning roadmap</p></div>
+      <div><p>🖥 <strong>Format:</strong> Hybrid — live training, online self-paced modules, and group projects</p></div>
+      <div><p>📍 <strong>Location:</strong> Online OR Lagos Training Centre</p></div>
+      <div><p>💰 <strong>Tuition:</strong> ₦99,999 <strong>(Early Bird)</strong> | ₦129,999 <strong>(Standard)</strong></p></div>
     </div>
   </section>
 
@@ -112,10 +118,10 @@
   <section class="section">
     <h2 class="section-title">Who Should Enroll?</h2>
     <div class="grid gap-3 md:grid-cols-2">
-      <div class="p-4 bg-yellow-50 rounded-lg">🎓 Fresh graduates</div>
-      <div class="p-4 bg-yellow-50 rounded-lg">🧞‍♂️ NYSC members</div>
-      <div class="p-4 bg-yellow-50 rounded-lg">💡 Young entrepreneurs</div>
-      <div class="p-4 bg-yellow-50 rounded-lg">🔄 Job seekers looking to pivot into sales</div>
+      <div class="p-4 bg-yellow-50 rounded-lg"><p>🎓 Fresh graduates</p></div>
+      <div class="p-4 bg-yellow-50 rounded-lg"><p>🧞‍♂️ NYSC members</p></div>
+      <div class="p-4 bg-yellow-50 rounded-lg"><p>💡 Young entrepreneurs</p></div>
+      <div class="p-4 bg-yellow-50 rounded-lg"><p>🔄 Job seekers looking to pivot into sales</p></div>
     </div>
   </section>
 
@@ -124,16 +130,13 @@
     <h2 class="section-title">Success Stories</h2>
     <blockquote class="italic border-l-4 border-yellow-500 pl-4 mb-4">“After completing MentorNigeria’s sales training, I landed a telecom sales role paying double my last job.” – <strong>Chidi A., Port Harcourt, Nigeria</strong></blockquote>
     <blockquote class="italic border-l-4 border-yellow-500 pl-4 mb-4">“The telesales scripts and roleplays helped me close deals remotely. I launched my own sales agency within 6 months!” – <strong>Amaka O., Abuja, Nigeria</strong></blockquote>
-    <blockquote class="italic border-l-4 border-yellow-500 pl-4 mb-4">“t is a quality assurance and marketing eye opener.” – <strong>Mr. Somorin Mathew, Lagos, Nigeria</strong></blockquote>
+    <blockquote class="italic border-l-4 border-yellow-500 pl-4 mb-4">“It is a quality assurance and marketing eye opener.” – <strong>Mr. Somorin Mathew, Lagos, Nigeria</strong></blockquote>
 
     <template x-if="showMoreStories">
       <blockquote class="italic border-l-4 border-yellow-500 pl-4 mb-4">“It is a quality assurance and marketing eye opener.” – Mr. Somorin Mathew, Lagos</blockquote>
     </template>
 
-    <button @click="showMoreStories = !showMoreStories" class="btn-gold mt-4">
-      <span x-show="!showMoreStories">Click Here to See More Stories</span>
-      <span x-show="showMoreStories">Show Less</span>
-    </button>
+    <a href="https://t.me/trenovagrouptestimonials" class="btn-gold mt-4 font-bold inline-block">Click Here to See More Stories</a>
   </section>
 
   <!-- WHY CHOOSE -->
@@ -149,12 +152,22 @@
   </section>
 
   <!-- FINAL CTA -->
-  <section class="section bg-yellow-50 rounded-lg">
-    <h2 class="text-2xl font-bold mb-5">📅 Next Cohort Starts NOW!</h2>
+  <section class="section bg-yellow-50 rounded-lg mb-7 md:mb-0">
+    <h2 class="text-2xl font-bold mb-5 hidden md:block">📅 Next Cohort Starts NOW!</h2>
     <p class="mt-4"><strong>📍 Venue:</strong><br>TreNova Training Centre, 7B Ogunsiji Close, Ikeja, Lagos.<br><strong>Or Join Virtually from Anywhere in Nigeria.</strong></p>
-    <a href="#apply" class="btn-gold mt-6 inline-block text-lg">I’m Ready to Join – Apply Now</a>
+    <button 
+            class="text-lg btn-gold cursor-pointer mt-5 hidden md:block"
+            @click="showModal = true"
+        >
+            <span class="font-bold">I’m Ready to Join – Apply Now</span>
+        </button>
     <div class="mt-6 text-gray-800">
-      📞 Corporate: 0704 408 6794 | Abiola: 0701 929 8464 | Brenda: 0703 014 8694
+        <p class="font-semibold mb-2">📞 Call/WhatsApp:</p>
+        <ul class="list-disc list-inside space-y-1.5">
+            <li class="group"><a href="tel:+2347044086794">Corporate: <strong class="group-hover:text-yellow-500 group-hover:underline">0704 408 6794</strong></a></li>
+            <li class="group"><a href="tel:+2347019298464">Abiola: <strong class="group-hover:text-yellow-500 group-hover:underline">0701 929 8464</strong></a></li>
+            <li class="group"><a href="tel:+2347030148694">Brenda: <strong class="group-hover:text-yellow-500 group-hover:underline">0703 014 8694</strong></a></li>
+        </ul>
     </div>
   </section>
 
@@ -162,9 +175,9 @@
   <footer class="fixed bottom-0 left-0 w-full bg-yellow-500 text-black p-4 md:hidden shadow-lg">
     <div class="text-center">
       <p class="font-bold">📅 Next Cohort Starts NOW</p>
-      <p class="text-sm mt-1">TreNova Training Centre, Ikeja, Lagos<br>Or join virtually</p>
+      <!-- <p class="text-sm mt-1">TreNova Training Centre, Ikeja, Lagos<br>Or join virtually</p> -->
       <a href="#apply" class="mt-3 bg-black text-yellow-500 px-6 py-3 font-bold rounded-lg inline-block">I’m Ready to Join – Apply Now</a>
-      <p class="mt-2 text-sm">📞 0704 408 6794 | 0701 929 8464 | 0703 014 8694</p>
+      <!-- <div class="mt-2 text-sm">📞 0704 408 6794 | 0701 929 8464 | 0703 014 8694</div> -->
     </div>
   </footer>
 
