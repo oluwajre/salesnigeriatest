@@ -12,22 +12,22 @@
 </head>
 <body class="bg-white text-gray-800" x-data="{
     showModal: false,
+    earlyPrice: {
+        title: '(Early Bird)',
+        label: 'Early Bird - ₦99,999',
+        value: '₦99,999'
+    },
+    standardPrice: {
+        title: '(Standard)',
+        label: 'Standard - ₦129,999',
+        value: '₦129,999'
+    },
     formData: {
         fullName: '',
         whatsApp: '',
         email: '',
-        paymentOption: '',
+        amount: '₦99,999',
         address: '',
-    },
-    pricingTitles: {
-        option1: {
-            name: '🔥 Premier Advantage — ₦299,999',
-            price: '₦299,999'
-        },
-        option2: {
-            name: '✅ Standard Access — ₦499,999',
-            price: '₦499,999'
-        },
     },
     processingMessage: false,
     successModal: false,
@@ -38,7 +38,7 @@
             fullName: '',
             whatsApp: '',
             email: '',
-            paymentOption: '',
+            amount: '₦99,999',
             address: '',
         };
     },
@@ -46,12 +46,12 @@
         if (this.formData.whatsApp.length === 11) {
             const applicantData = {
                 First_Name: this.formData.fullName,
-                Last_Name: 'MentorNigeria Test',
+                Last_Name: 'MentorNigeria Academy’s Graduate Sales Accelerator Program',
                 whatsapp: this.formData.whatsApp,
-                phone: 'MentorNigeria Test',
+                phone: 'MentorNigeria Academy’s Graduate Sales Accelerator Program',
                 email: this.formData.email,
                 location: this.formData.address,
-                hear: this.formData.paymentOption,
+                hear: this.formData.amount,
                 Agent_Name: 'TreNova'
             };
 
@@ -85,7 +85,7 @@
 }" x-cloak>
 
   <!-- HERO -->
-  <header class="bg-gradient-to-r from-yellow-100 via-white to-yellow-50 pt-20 pb-10 px-6 shadow-sm">
+  <header class="bg-gradient-to-r from-yellow-100 via-white to-yellow-50 pt-20 pb-10 px-6">
     <div class="mb-12 grid grid-cols-1 md:grid-cols-2 gap-y-8 text-left">
         <div class="md:pt-5">
             <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">👍🏽 MentorNigeria Academy’s Graduate Sales Accelerator Program</h1>
@@ -167,7 +167,7 @@
       <div><p>📅 <strong>Duration:</strong> 6 days intensive + 45-day <strong>Earn-While-You-Learn Practicum </strong> + continued learning roadmap</p></div>
       <div><p>🖥 <strong>Format:</strong> Hybrid — live training, online self-paced modules, and group projects</p></div>
       <div><p>📍 <strong>Location:</strong> Online OR Lagos Training Centre</p></div>
-      <div><p>💰 <strong>Tuition:</strong> ₦99,999 <strong>(Early Bird)</strong> | ₦129,999 <strong>(Standard)</strong></p></div>
+      <div><p>💰 <strong>Tuition:</strong> <span x-text="earlyPrice.value"></span> <strong x-text="earlyPrice.title"></strong> | <span x-text="standardPrice.value"></span> <strong x-text="standardPrice.title"></strong></p></div>
     </div>
   </section>
 
@@ -224,15 +224,15 @@
   </section>
 
   <!-- FINAL CTA -->
-  <section class="section bg-yellow-50 rounded-lg mb-10 md:mb-0">
+  <section class="section bg-yellow-50 rounded-lg mb-30 md:mb-0">
     <h2 class="text-2xl font-bold mb-5 hidden md:block">📅 Next Cohort Starts NOW!</h2>
     <p class="mt-4"><strong>📍 Venue:</strong><br>TreNova Training Centre, 7B Ogunsiji Close, Ikeja, Lagos.<br><strong>Or Join Virtually from Anywhere in Nigeria.</strong></p>
     <button 
-            class="text-lg btn-gold cursor-pointer mt-5 hidden md:block"
-            @click="showModal = true"
-        >
-            <span class="font-bold">I’m Ready to Join – Apply Now</span>
-        </button>
+        class="text-lg btn-gold cursor-pointer mt-5 hidden md:block"
+        @click="showModal = true"
+    >
+        <span class="font-bold">I’m Ready to Join – Apply Now</span>
+    </button>
     <div class="mt-6 text-gray-800">
         <p class="font-semibold mb-2">📞 Call/WhatsApp:</p>
         <ul class="list-disc list-inside space-y-1.5">
@@ -248,13 +248,18 @@
     <div class="text-center">
       <p class="font-bold">📅 Next Cohort Starts NOW</p>
       <!-- <p class="text-sm mt-1">TreNova Training Centre, Ikeja, Lagos<br>Or join virtually</p> -->
-      <a href="#apply" class="mt-3 bg-black text-yellow-500 px-6 py-3 font-bold rounded-lg inline-block">I’m Ready to Join – Apply Now</a>
+       <button 
+        class="text-lg bg-black text-yellow-500 px-6 py-3 cursor-pointer rounded-lg mt-3"
+        @click="showModal = true"
+    >
+        <span class="font-bold">I’m Ready to Join – Apply Now</span>
+    </button>
       <!-- <div class="mt-2 text-sm">📞 0704 408 6794 | 0701 929 8464 | 0703 014 8694</div> -->
     </div>
   </footer>
 
   <!-- Modal Container  -->
-<!-- <div 
+<div 
     x-show="showModal"
     class="fixed bg-black/50 h-screen w-screen z-40 left-0 top-0 flex justify-center items-start font-roboto"
     x-cloak
@@ -267,15 +272,15 @@
         x-transition:leave="transition ease-in duration-200"
         x-transition:leave-start="opacity-100 translate-y-0"
         x-transition:leave-end="opacity-0 -translate-y-10"
-        class="w-full max-w-[700px] bg-white mx-1 mt-5.5 py-4 border border-blue-800"
+        class="w-full max-w-[700px] bg-white mx-1 mt-5.5 py-4 border border-yellow-800"
         x-cloak
         >
-        <h1 class="px-4 mb-2 pb-7 text-blue-700 text-2xl font-medium border-b border-blue-600/50" x-text="modalTitle"></h1>
+        <h1 class="px-4 mb-2 pb-7 text-gray-900 text-2xl font-medium border-b border-yellow-600/50" x-text="modalTitle"></h1>
         <template x-if="!successModal">
             <form @submit.prevent = "handleSubmit()">
                 <div class="px-4 pb-2 w-full grid grid-cols-1 sm:grid-cols-2 justify-between gap-4 border-b border-blue-600/50">
                     <div>
-                        <label for="fullName" class="text-blue-900 text-sm">Full Name:</label>
+                        <label for="fullName" class="text-gray-800 text-sm">Full Name:</label>
                         <input
                             x-model="formData.fullName"
                             type="text"
@@ -283,11 +288,11 @@
                             name="fullName"
                             id="fullName"
                             required
-                            class="w-full border border-gray-700 focus:border-blue-600 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
+                            class="w-full border border-gray-700 focus:border-yellow-500 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
                         >
                     </div>
                     <div>
-                        <label for="whatsApp" class="text-blue-900 text-sm">Whatsapp Number:</label>
+                        <label for="whatsApp" class="text-gray-800 text-sm">Whatsapp Number:</label>
                         <input
                             x-model="formData.whatsApp"
                             type="tel"
@@ -295,11 +300,11 @@
                             name="whatsApp"
                             id="whatsApp"
                             required
-                            class="w-full border border-gray-700 focus:border-blue-600 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
+                            class="w-full border border-gray-700 focus:border-yellow-500 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
                         >
                     </div>
                     <div>
-                        <label for="email" class="text-blue-900 text-sm">Email Address:</label>
+                        <label for="email" class="text-gray-800 text-sm">Email Address:</label>
                         <input
                             x-model="formData.email"
                             type="email"
@@ -308,19 +313,24 @@
                             id="email"
                             required
                             autocomplete="email"
-                            class="w-full border border-gray-700 focus:border-blue-600 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
+                            class="w-full border border-gray-700 focus:border-yellow-500 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
                         >
                     </div>
                     <div>
-                        <label for="paymentOption" class="text-blue-900 text-sm">Preffered Payment Option:</label>
-                        <select x-model="formData.paymentOption" name="paymentOption" id="paymentOption" class="w-full border border-gray-700 focus:border-blue-600 text-[14.5px] outline-none px-1.5 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold" required>
-                            <option value="" disabled>Select Payment Option</option>
-                            <option value="pricingTitles.option1.price" x-text="pricingTitles.option1.name"></option>
-                            <option value="pricingTitles.option2.price" x-text="pricingTitles.option2.name"></option>
-                        </select>
+                        <label for="amount" class="text-gray-800 text-sm">Amount to be paid (Early Bird):</label>
+                        <input
+                            x-model="formData.amount"
+                            type="text"
+                            placeholder="Amount to be paid"
+                            name="amount"
+                            id="amount"
+                            disabled
+                            required
+                            class="w-full border border-gray-700 focus:border-yellow-500 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
+                        >
                     </div>
                     <div class="col-start-1 col-span-full">
-                        <label for="address" class="text-blue-900 text-sm">Address:</label>
+                        <label for="address" class="text-gray-800 text-sm">Address:</label>
                         <input
                             x-model="formData.address"
                             type="text"
@@ -329,12 +339,12 @@
                             id="address"
                             required
                             autocomplete="address-level1"
-                            class="w-full border border-gray-700 focus:border-blue-600 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
+                            class="w-full border border-gray-700 focus:border-yellow-500 text-[14.5px] outline-none px-3 py-2 transition duration-300 text-primary-footer-gray-text focus:text-black font-semibold"
                         >
                     </div>
                     <template x-if="processingMessage">
                         <div class="col-start-1 col-span-full">
-                            <p><span class="font-semibold text-blue-600">Status Message:</span> <span x-text="processingMessage"></span></p>
+                            <p><span class="font-semibold text-yellow-600">Status Message:</span> <span x-text="processingMessage"></span></p>
                         </div>
                     </template>
                 </div>
@@ -362,7 +372,7 @@
                 }
             }">
                 <h2 class="text-xl font-semibold mb-4 text-blue-600">✅ Congratulations <span x-text="formData.fullName"></span></h2>
-                <p class="text-gray-800 mb-3">You have successfully enrolled for the School Consulting Training & Mentorship Training Program. Based on the <strong>Payment Option</strong> you picked, you would be required to pay the sum of <span class="text-blue-600 font-bold" x-text="formData.paymentOption">dash</span> to the account details below</p>
+                <p class="text-gray-800 mb-3">You have successfully enrolled for the MentorNigeria Academy’s Graduate Sales Accelerator Program. Based on the <strong>Payment Option</strong> you picked, you would be required to pay the sum of <span class="text-blue-600 font-bold" x-text="formData.amount"></span> to the account details below</p>
                 <ul class="space-y-3 list-none list-inside mb-4 uppercase">
                     <li>Account Name: <strong>Trenova Ltd</strong></li>
                     <li>Account Number: <strong>1015524196</strong></li>
@@ -377,7 +387,7 @@
         </template>
         
     </div>
-</div> -->
+</div>
 
 </body>
 

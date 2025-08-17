@@ -14,11 +14,11 @@
     --color-yellow-100: oklch(97.3% 0.071 103.193);
     --color-yellow-400: oklch(85.2% 0.199 91.936);
     --color-yellow-500: oklch(79.5% 0.184 86.047);
+    --color-yellow-600: oklch(68.1% 0.162 75.834);
+    --color-yellow-800: oklch(47.6% 0.114 61.907);
     --color-green-600: oklch(62.7% 0.194 149.214);
     --color-blue-600: oklch(54.6% 0.245 262.881);
     --color-blue-700: oklch(48.8% 0.243 264.376);
-    --color-blue-800: oklch(42.4% 0.199 265.638);
-    --color-blue-900: oklch(37.9% 0.146 265.522);
     --color-purple-800: oklch(43.8% 0.218 303.724);
     --color-gray-50: oklch(98.5% 0.002 247.839);
     --color-gray-600: oklch(44.6% 0.03 256.802);
@@ -274,6 +274,9 @@
   .mb-12 {
     margin-bottom: calc(var(--spacing) * 12);
   }
+  .mb-30 {
+    margin-bottom: calc(var(--spacing) * 30);
+  }
   .flex {
     display: flex;
   }
@@ -411,14 +414,20 @@
       border-color: color-mix(in oklab, var(--color-blue-600) 50%, transparent);
     }
   }
-  .border-blue-800 {
-    border-color: var(--color-blue-800);
-  }
   .border-gray-700 {
     border-color: var(--color-gray-700);
   }
   .border-yellow-500 {
     border-color: var(--color-yellow-500);
+  }
+  .border-yellow-600\/50 {
+    border-color: color-mix(in srgb, oklch(68.1% 0.162 75.834) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-yellow-600) 50%, transparent);
+    }
+  }
+  .border-yellow-800 {
+    border-color: var(--color-yellow-800);
   }
   .bg-black {
     background-color: var(--color-black);
@@ -472,9 +481,6 @@
   }
   .px-1 {
     padding-inline: calc(var(--spacing) * 1);
-  }
-  .px-1\.5 {
-    padding-inline: calc(var(--spacing) * 1.5);
   }
   .px-3 {
     padding-inline: calc(var(--spacing) * 3);
@@ -573,9 +579,6 @@
   .text-blue-700 {
     color: var(--color-blue-700);
   }
-  .text-blue-900 {
-    color: var(--color-blue-900);
-  }
   .text-gray-600 {
     color: var(--color-gray-600);
   }
@@ -599,6 +602,9 @@
   }
   .text-yellow-500 {
     color: var(--color-yellow-500);
+  }
+  .text-yellow-600 {
+    color: var(--color-yellow-600);
   }
   .uppercase {
     text-transform: uppercase;
@@ -685,9 +691,9 @@
       }
     }
   }
-  .focus\:border-blue-600 {
+  .focus\:border-yellow-500 {
     &:focus {
-      border-color: var(--color-blue-600);
+      border-color: var(--color-yellow-500);
     }
   }
   .focus\:text-black {
@@ -800,7 +806,7 @@ p, ul, li, a, blockquote {
 .image-animation {
   display: inline-block;
   transform: translateY(-20px);
-  filter: drop-shadow(0 0 15px #0848d1);
+  filter: drop-shadow(0 0 15px #e4cd04);
   animation: floatUpDown 2s ease-in-out infinite;
 }
 @keyframes floatUpDown {

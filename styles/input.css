@@ -23,7 +23,7 @@ p, ul, li, a, blockquote {
 .image-animation {
   display: inline-block;
   transform: translateY(-20px);
-  filter: drop-shadow(0 0 15px #0848d1);
+  filter: drop-shadow(0 0 15px #e4cd04);
   animation: floatUpDown 2s ease-in-out infinite;
 }
 
